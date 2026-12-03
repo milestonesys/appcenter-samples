@@ -11,8 +11,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "@milestone/cross-mfe-communication": "2.5.2",
     "@milestone/design-tokens": "3.1.2",
     "@milestone/fe-typed-events": "3.7.0",
@@ -23,8 +23,8 @@
     "@mui/system": "9.0.1"
   },
   "peerDependencies": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "@milestone/cross-mfe-communication": "2.5.2",
     "@milestone/design-tokens": "3.1.2",
     "@milestone/fe-typed-events": "3.7.0",

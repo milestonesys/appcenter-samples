@@ -10,8 +10,8 @@ The frontend is a microfrontend (MFE) for the Smart Client, built with React and
 
 - XProtect installation
 - The API Gateway installed on the same host as the management server
-- A Smart Client version with microfrontend support (2026 R1 or later), signed in with a user that has the Administrators role
-- **System Native Shell App** (`system-native-shell-app`) installed from the App Center on the same App Platform
+- A Smart Client version with microfrontend support (2026 R2 or later), signed in with a user that has the Administrators role
+- **System Native Shell App** (`system-native-shell-app`) v2.0 installed from the App Center on the same App Platform
 - Python version 3.10 or newer and Node.js 18 or newer (for building)
 - Access to the `@milestone` npm registry, see the `.npmrc` file in `containers/restful-config-api/client`. For further information on how to do this please refer to the [NPM Authentication Guide](https://portal.developer.milestonesys.com/docs/npm-auth-guide) on the Milestone Developer Portal
 
@@ -37,27 +37,6 @@ The container runtime provides these variables:
 |----------|-------------|---------|
 | `LEGACY_USE_TLS` | Whether XProtect server uses TLS | `true` or `false` |
 | `LEGACY_MANAGEMENT_SERVER` | Management Server hostname | `your-management-server.com` |
-
-## Local Development
-
-1. **Run the backend:**
-   ```bash
-   cd containers/restful-config-api/app
-   pip install -r requirements.txt
-   cd src
-   LEGACY_USE_TLS=true LEGACY_MANAGEMENT_SERVER=your-management-server.com python main.py
-   ```
-   The backend listens on port 8080 (override with `PORT`). If `../client` contains a built MFE it is served as well.
-
-2. **Run the MFE standalone:**
-   ```bash
-   cd containers/restful-config-api/client
-   npm install
-   ACCESS_TOKEN='<bearer token from the XProtect IDP>' BACKEND_URL=http://localhost:8080 npm start
-   ```
-   In standalone mode there is no Smart Client shell to supply the session token, so the dev server attaches `ACCESS_TOKEN` to proxied `/api` requests. Open http://localhost:3003.
-
-3. **Run in a shell:** `npm run start:federation` serves `remote-entry.js` from http://localhost:3003; register it in a shell with `{ registration: { mfe: { path: "http://localhost:3003/remote-entry.js" } } }`.
 
 ## Project Structure
 
@@ -93,14 +72,11 @@ This sample was ported from the existing protocol integration sample [RestfulCom
    - Convert the console application to a small HTTP API (this sample uses FastAPI) that takes the bearer token from the incoming request instead of logging in
    - Build the user interface as a Smart Client microfrontend (see `containers/restful-config-api/client`, generated with `npx @milestone/create-mfe-app`)
 
-3. **Test locally:**
-   - Verify the backend and the MFE work together, see Local Development above
-
-4. **Containerize:**
+3. **Containerize:**
    - Create Dockerfile following this sample's pattern
    - Test that your sample works in Docker container locally
 
-5. **Deploy to App Center:**
+4. **Deploy to App Center:**
    - Once container testing is successful, you can build, push, and install your application in the App Center, see details below.
 
 

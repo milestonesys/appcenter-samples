@@ -3,7 +3,7 @@
   "namespace": "restful_config_api",
   "framework": {
     "name": "react",
-    "version": "19.2.3",
+    "version": "19.3.1",
     "stripped": true
   },
   "bundler": "webpack",
