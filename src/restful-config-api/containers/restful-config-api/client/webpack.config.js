@@ -8,7 +8,6 @@ import CopyPlugin from 'copy-webpack-plugin';
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 const require = createRequire(import.meta.url);
-const pkg = require('./package.json');
 
 // Dev server only: in standalone mode there is no shell that injects the Smart Client session
 // token, so ACCESS_TOKEN (a bearer token for the XProtect IDP) is attached to proxied requests.
@@ -50,6 +49,8 @@ export default (env = {}, argv = {}) => {
       path: path.resolve(dirname, 'dist'),
       clean: true,
       publicPath: 'auto',
+      // Content-hashed chunks, so a redeployed MFE can never mix new and cached old chunks
+      chunkFilename: '[id].[contenthash:8].js',
     },
     module: {
       rules: [
@@ -124,19 +125,19 @@ export default (env = {}, argv = {}) => {
         shared: {
           react: {
             singleton: true,
-            requiredVersion: pkg.dependencies.react,
+            requiredVersion: false, // provided by the shell; use its version
           },
           'react-dom': {
             singleton: true,
-            requiredVersion: pkg.dependencies['react-dom'],
+            requiredVersion: false, // provided by the shell; use its version
           },
           '@mui/material': {
             singleton: true,
-            requiredVersion: pkg.dependencies['@mui/material'],
+            requiredVersion: false, // provided by the shell; use its version
           },
           '@mui/system': {
             singleton: true,
-            requiredVersion: pkg.dependencies['@mui/system'],
+            requiredVersion: false, // provided by the shell; use its version
           },
           '@milestone/cross-mfe-communication': {
             singleton: true,

@@ -1,6 +1,6 @@
 name: "restful-config-api-app"
 realm: "samples"
-version: 1.1.0
+version: 1.1.1
 description: "A sample application demonstrating using the RESTful Config API from a Smart Client microfrontend"
 
 prerequisites:
@@ -24,13 +24,13 @@ services:
 
   containers:
   - name: restful-config-api-container
-    image: sandbox.io/restful-config-api:1.1.0
+    image: sandbox.io/restful-config-api:1.1.1
 
 microfrontends:
   - id: "f542b330-ff2d-e402-98dc-18dc17101989"
     name: "samples-restful-config-api"
     path: "/mfe/samples/restful-config-api/remote-entry.js"
-    version: 1.1.0
+    version: 1.1.1
     namespace: "samples-restful-config-api"
     audience:
       requiredShellAPI: ">=1.0.2"
