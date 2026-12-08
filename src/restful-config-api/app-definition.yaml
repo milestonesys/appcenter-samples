@@ -1,6 +1,6 @@
 name: "restful-config-api-app"
 realm: "samples"
-version: 1.1.1
+version: 1.1.2
 description: "A sample application demonstrating using the RESTful Config API from a Smart Client microfrontend"
 
 prerequisites:
@@ -18,19 +18,18 @@ services:
       rules:
       # The BFF requires the access token of the Smart Client session
       - path: "/api/"
-        scopes: ["managementserver"]
       # The microfrontend itself (remote-entry.js, manifest.json and chunks)
       - path: "/"
 
   containers:
   - name: restful-config-api-container
-    image: sandbox.io/restful-config-api:1.1.1
+    image: sandbox.io/restful-config-api:1.1.2
 
 microfrontends:
   - id: "f542b330-ff2d-e402-98dc-18dc17101989"
     name: "samples-restful-config-api"
     path: "/mfe/samples/restful-config-api/remote-entry.js"
-    version: 1.1.1
+    version: 1.1.2
     namespace: "samples-restful-config-api"
     audience:
       requiredShellAPI: ">=1.0.2"
